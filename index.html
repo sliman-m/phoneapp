@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>تقدم الشرق — Spreadsheet Tables</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#6c5ce7">
@@ -19,6 +19,8 @@
 <div class="app">
   <!-- ============ TOP BAR ============ -->
   <header class="topbar">
+    <button class="hamburger-mobile" id="btnMenuMobile" title="Menu">&#9776;</button>
+
     <div class="brand"><span class="brand-mark">&#9638;</span> تقدم الشرق</div>
 
     <div class="search-box">
@@ -35,8 +37,6 @@
     </div>
 
     <div class="topbar-actions">
-      <button class="hamburger-mobile" id="btnMenuMobile" title="Menu">&#9776;</button>
-
       <button class="btn btn-ghost" id="btnTables" title="Reports">&#128196; Reports</button>
       <button class="btn btn-ghost" id="btnMonthly" title="Monthly reports">&#128197; Monthly</button>
       <button class="btn btn-ghost" id="btnStats" title="Statistics">&#128202; Statistics</button>
@@ -117,7 +117,7 @@
 <!-- Toasts -->
 <div class="toast-container" id="toastContainer"></div>
 
-<script src="app.js?v=12"></script>
+<script src="app.js?v=14"></script>
 <script>
 if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
   window.addEventListener('load', function () {

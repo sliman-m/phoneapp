@@ -751,33 +751,11 @@ function renderFolders() {
     item.innerHTML =
       '<span class="fi-icon">&#128193;</span>' +
       '<span class="fi-name">' + escapeHtml(f.name) + '</span>' +
-      '<span class="sr-badge">' + count + '</span>' +
-      '<span class="fi-actions">' +
-        '<button class="icon-btn sm" title="' + t('rename') + '" data-act="rename">&#9998;</button>' +
-        '<button class="icon-btn sm danger" title="' + t('delete') + '" data-act="del">&#128465;</button>' +
-      '</span>';
-    item.addEventListener('click', e => {
-      const btn = e.target.closest('button');
-      if (btn) {
-        e.stopPropagation();
-        const act = btn.dataset.act;
-        if (act === 'rename') {
-          promptDialog(t('renameFolderPrompt'), f.name, (v) => {
-            if (v && v.trim()) { f.name = v.trim(); f.updatedAt = Date.now(); saveState(); renderAll(); toast(t('renamed'), 'success'); }
-          });
-        } else if (act === 'del') {
-          confirmDialog(t('deleteFolderConfirm').replace('{name}', f.name), () => {
-            state.tables.forEach(tb => { if (tb.folderId === f.id) tb.folderId = null; });
-            state.folders = state.folders.filter(x => x.id !== f.id);
-            if (state.activeFolderId === f.id) state.activeFolderId = null;
-            saveState(); renderAll(); toast(t('folderDeleted'), 'success');
-          });
-        }
-        return;
-      }
+      '<span class="sr-badge">' + count + '</span>';
+    item.onclick = () => {
       state.activeFolderId = f.id;
       renderAll();
-    });
+    };
     list.appendChild(item);
   });
 
@@ -836,45 +814,11 @@ function renderSidebar() {
         '<div class="ti-name">' + escapeHtml(tb.name) + '</div>' +
         '<div class="ti-meta">' + tb.rows.length + ' ' + t('metaRows') + ' \u00b7 ' + tb.columns.length + ' ' + t('metaSlots') + ' \u00b7 ' +
           checked + '/' + total + ' ' + t('metaChecked') + '</div>' +
-      '</div>' +
-      '<div class="ti-actions">' +
-        '<button class="icon-btn sm" title="' + t('rename') + '" data-act="rename">&#9998;</button>' +
-        '<button class="icon-btn sm" title="' + t('duplicate') + '" data-act="dup">&#10540;</button>' +
-        '<button class="icon-btn sm danger" title="' + t('delete') + '" data-act="del">&#128465;</button>' +
       '</div>';
-    item.addEventListener('click', e => {
-      const btn = e.target.closest('button');
-      if (btn) {
-        e.stopPropagation();
-        const act = btn.dataset.act;
-        if (act === 'rename') {
-          promptDialog(t('renameTablePrompt'), tb.name, (v) => {
-            if (v && v.trim()) { tb.name = v.trim(); tb.updatedAt = Date.now(); saveState(); renderAll(); toast(t('renamed'), 'success'); }
-          });
-        } else if (act === 'dup') {
-          const c = JSON.parse(JSON.stringify(tb));
-          c.id = uid();
-          c.name = tb.name + ' copy';
-          c.createdAt = Date.now();
-          c.updatedAt = Date.now();
-          state.tables.unshift(c);
-          saveState();
-          renderAll();
-          toast(t('tableDuplicated'), 'success');
-        } else if (act === 'del') {
-          confirmDialog(t('deleteTableConfirm').replace('{name}', tb.name), () => {
-            state.tables = state.tables.filter(x => x.id !== tb.id);
-            if (state.activeId === tb.id) state.activeId = state.tables[0] ? state.tables[0].id : null;
-            saveState();
-            renderAll();
-            toast(t('tableDeleted'), 'success');
-          });
-        }
-        return;
-      }
+    item.onclick = () => {
       state.view = 'tables';
       openTable(tb.id);
-    });
+    };
     list.appendChild(item);
   });
 }
@@ -1666,11 +1610,15 @@ function renderStatsPage() {
       summaryHtml +
       '<div class="circular-row centered">' + (donutsHtml || '<div class="sr-empty">' + t('noStats') + '</div>') + '</div>' +
       '<h3 style="margin-top:1rem;">' + escapeHtml(activeTable() ? activeTable().columns[0] : 'Slot 1') + ' \u2014 ' + t('value') + '</h3>' +
+      '<div class="table-scroll">' +
       '<table class="stats-table"><thead><tr><th>' + t('value') + '</th><th class="num">' + t('completed') + '</th><th class="num">' + t('unfinished') + '</th><th class="num">' + t('totalOrder') + '</th></tr></thead>' +
         '<tbody>' + (groupRows || '<tr><td colspan="4" class="sr-empty">' + t('noData') + '</td></tr>') + '</tbody></table>' +
+      '</div>' +
       '<h3 style="margin-top:1rem;">' + t('allTables') + '</h3>' +
+      '<div class="table-scroll">' +
       '<table class="stats-table"><thead><tr><th>' + t('files') + '</th><th>' + t('folders') + '</th><th class="num">' + t('completed') + '</th><th class="num">' + t('unfinished') + '</th><th class="num">' + t('totalOrder') + '</th></tr></thead>' +
         '<tbody>' + (tableRows || '<tr><td colspan="5" class="sr-empty">' + t('noData') + '</td></tr>') + '</tbody></table>' +
+      '</div>' +
     '</div>';
 
   const backBtn = document.getElementById('backToTablesBtn');
