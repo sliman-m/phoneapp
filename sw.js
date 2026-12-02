@@ -1,8 +1,8 @@
-const CACHE_NAME = 'taqaddum-v4';
+const CACHE_NAME = 'taqaddum-v5';
 const ASSETS = [
   './index.html',
   './styles.css',
-  './app.js?v=14',
+  './app.js?v=15',
   './xlsx.full.min.js',
   './manifest.json',
   './icon-192.png',

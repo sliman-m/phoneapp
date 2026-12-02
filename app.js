@@ -1810,6 +1810,7 @@ function openTable(id) {
   if (si) si.value = '';
   saveState();
   renderAll();
+  if (window.scrollY > 0) window.scrollTo(0, 0);
 }
 
 /* =====================================================================
@@ -2442,6 +2443,7 @@ function renderSearchResults() {
    ===================================================================== */
 function bindEvents() {
   const _set = (id, fn) => { const el = document.getElementById(id); if (el) el.onclick = fn; };
+  const topOfPage = () => { if (window.scrollY > 0) window.scrollTo(0, 0); };
   _set('btnNew', newTable);
   _set('btnNew2', newTable);
   _set('btnNewFolder', newFolder);
@@ -2450,20 +2452,24 @@ function bindEvents() {
   document.getElementById('btnStats').onclick = () => {
     state.view = 'stats';
     renderAll();
+    topOfPage();
   };
   document.getElementById('btnTables').onclick = () => {
     state.view = 'tables';
     renderAll();
+    topOfPage();
   };
   const btnDisbursement = document.getElementById('btnDisbursement');
   if (btnDisbursement) btnDisbursement.onclick = () => {
     state.view = 'disbursement';
     renderAll();
+    topOfPage();
   };
   const btnMonthly = document.getElementById('btnMonthly');
   if (btnMonthly) btnMonthly.onclick = () => {
     state.view = 'monthly';
     renderAll();
+    topOfPage();
   };
   document.getElementById('btnTheme').onclick = () => {
     state.theme = state.theme === 'dark' ? 'light' : 'dark';
