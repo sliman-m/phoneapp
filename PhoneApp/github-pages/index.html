@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تقدم الشرق — Spreadsheet Tables</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#6c5ce7">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css">
+<script src="xlsx.full.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+<div class="app">
+  <!-- ============ TOP BAR ============ -->
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">&#9638;</span> تقدم الشرق</div>
+
+    <div class="search-box">
+      <span class="search-icon">&#128269;</span>
+      <input id="searchInput" type="search" placeholder="Search…" autocomplete="off" />
+      <select id="searchMode" title="Search by">
+        <option value="all">All</option>
+        <option value="names">Names</option>
+        <option value="numbers">Numbers</option>
+        <option value="dates">Dates</option>
+        <option value="folders">Folder names</option>
+      </select>
+      <button class="icon-btn sm" id="searchAdvToggle" title="Advanced filters">&#9881;</button>
+    </div>
+
+    <div class="topbar-actions">
+      <button class="hamburger-mobile" id="btnMenuMobile" title="Menu">&#9776;</button>
+
+      <button class="btn btn-ghost" id="btnTables" title="Reports">&#128196; Reports</button>
+      <button class="btn btn-ghost" id="btnMonthly" title="Monthly reports">&#128197; Monthly</button>
+      <button class="btn btn-ghost" id="btnStats" title="Statistics">&#128202; Statistics</button>
+      <button class="btn btn-icon" id="btnLang" title="Language">&#127760;</button>
+      <button class="btn btn-icon" id="btnTheme" title="Toggle dark / light mode">&#127769;</button>
+    </div>
+  </header>
+
+  <!-- Advanced search filters -->
+  <div class="adv-filters" id="advFilters" hidden>
+    <label>Date from <input type="date" id="dateFrom"></label>
+    <label>Date to <input type="date" id="dateTo"></label>
+    <label>Number <input type="text" id="numFilter" placeholder="e.g. 42"></label>
+    <button class="btn btn-ghost sm" id="advClear">Clear filters</button>
+  </div>
+
+  <div class="layout">
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <span>Folders</span>
+      </div>
+      <div class="folder-list" id="folderList"></div>
+
+      <div class="sidebar-head" style="margin-top:.5rem;">
+        <span>Files (tables)</span>
+      </div>
+      <div class="table-list" id="tableList"></div>
+
+      <div class="sidebar-foot">
+        <div class="save-status" id="saveStatus">All changes saved</div>
+      </div>
+    </aside>
+
+    <!-- ============ WORKSPACE ============ -->
+    <main class="workspace" id="workspace">
+      <div id="normalView">
+        <div class="headline-row">
+          <input id="headline" class="headline" placeholder="Table headline…" autocomplete="off" />
+          <div class="meta" id="meta"></div>
+          <div class="folder-assign">
+            <label>Folder</label>
+            <select id="folderSelect"></select>
+          </div>
+        </div>
+        <div class="date-row" id="tableDateRow">
+          <label>Table date</label>
+          <input type="text" id="tableDate" placeholder="YYYY-MM-DD (Hijri)" />
+        </div>
+        <div class="date-row" id="disbSearchRow">
+          <label>Search</label>
+          <input type="text" id="disbSearchInput" placeholder="Number (slot 1) or word (slot 2)…" />
+        </div>
+        <div class="grid-wrap" id="gridWrap"></div>
+        <div class="stats-panel" id="statsPanel"></div>
+      </div>
+      <div id="searchView" class="search-results" hidden></div>
+      <div id="statsPageView" class="stats-page-view" hidden></div>
+      <div id="monthlyPageView" class="stats-page-view" hidden></div>
+    </main>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <button class="modal-close" id="modalClose">&times;</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- Print-only sheet -->
+<div id="printSheet" class="print-sheet"></div>
+
+<!-- Hidden file input for imports -->
+<input type="file" id="fileInput" accept=".xlsx,.xls,.csv,.json" hidden />
+
+<!-- Toasts -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="app.js?v=12"></script>
+<script>
+if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
